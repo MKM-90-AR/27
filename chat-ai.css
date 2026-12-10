@@ -1,0 +1,374 @@
+/* ==========================================
+   P2P (@username) Chat, Owner Monitor & AI Assistant
+   ========================================== */
+    /* Peer-to-Peer (@username) Messaging & Owner Monitor */
+    .privacy-lock-banner {
+      background-color: var(--progress-card-bg);
+      border: 1px solid var(--progress-card-border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .privacy-lock-text {
+      font-size: 0.88rem;
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    .db-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+    }
+
+    .p2p-connect-bar {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .p2p-connect-bar input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      background-color: var(--input-bg);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .p2p-connect-bar input:focus {
+      border-color: var(--primary-color);
+    }
+
+    .owner-dashboard-grid {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 20px;
+      min-height: 440px;
+    }
+
+    .owner-users-sidebar {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+
+    .owner-user-card {
+      width: 100%;
+      text-align: inherit;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .owner-user-card:hover {
+      border-color: var(--primary-color);
+    }
+
+    .owner-user-card.active {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border-color: var(--primary-color);
+    }
+
+    .owner-user-card .u-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .owner-user-card .u-sub {
+      font-size: 0.76rem;
+      opacity: 0.85;
+    }
+
+    .db-table-wrapper {
+      overflow-x: auto;
+      margin-bottom: 22px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+    }
+
+    .db-users-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .db-users-table th,
+    .db-users-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: inherit;
+    }
+
+    .db-users-table th {
+      background-color: var(--surface-subtle);
+      color: var(--heading-color);
+      font-weight: 700;
+    }
+
+    .community-chat-area {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 380px;
+    }
+
+    .chat-room-header {
+      padding: 12px 18px;
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chat-messages-box {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      max-height: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-msg-item {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 14px;
+      max-width: 85%;
+      align-self: flex-start;
+    }
+
+    .chat-msg-item.own-msg {
+      background-color: var(--progress-card-bg);
+      border-color: var(--progress-card-border);
+      align-self: flex-end;
+    }
+
+    .chat-msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .chat-msg-author {
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    .chat-msg-text {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .chat-input-row {
+      padding: 12px;
+      background-color: var(--card-bg);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chat-input-row input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: var(--input-bg);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .chat-input-row input:focus {
+      border-color: var(--primary-color);
+    }
+
+    /* Open Conversational AI Assistant */
+    .ai-assistant-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ai-scope-banner {
+      background-color: var(--progress-card-bg);
+      border: 1px solid var(--progress-card-border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ai-chat-log {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px;
+      height: 370px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ai-bubble {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      line-height: 1.6;
+      max-width: 88%;
+    }
+
+    .ai-bubble.bot {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      align-self: flex-start;
+      border-inline-start: 4px solid var(--secondary-color);
+    }
+
+    .ai-bubble.user {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      align-self: flex-end;
+    }
+
+    /* Floating AI Quick Button & Interactive Popup Window */
+    .floating-ai-btn {
+      position: fixed;
+      bottom: 24px;
+      inset-inline-end: 24px;
+      z-index: 995;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: #ffffff;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 20px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      transition: transform 0.2s;
+    }
+
+    .floating-ai-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .floating-ai-popup {
+      position: fixed;
+      bottom: 82px;
+      inset-inline-end: 24px;
+      width: 380px;
+      max-width: calc(100vw - 32px);
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+      z-index: 996;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .floating-ai-popup.hidden {
+      display: none;
+    }
+
+    .floating-ai-header {
+      background: linear-gradient(135deg, var(--primary-color), #0f172a);
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .floating-ai-close {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .floating-ai-body {
+      padding: 12px;
+      height: 330px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-color: var(--surface-subtle);
+    }
+
+    @media (max-width: 860px) {
+      .owner-dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+

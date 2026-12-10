@@ -1,0 +1,65 @@
+/* ==========================================
+   Theme Colors & Backgrounds (Light & Dark Modes)
+   ملف ألوان الموقع والخلفيات فقط
+   ========================================== */
+    :root,
+    [data-theme="light"] {
+      --primary-color: #1e3a8a;      /* Dark Navy Blue */
+      --primary-hover: #1e40af;
+      --secondary-color: #0d9488;    /* Security Teal */
+      --bg-color: #f8fafc;           /* Comfortable Light Background */
+      --card-bg: #ffffff;
+      --navbar-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --heading-color: #0f172a;
+      --border-color: #e2e8f0;
+      --surface-subtle: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --input-bg: #ffffff;
+      --entropy-bg: #f1f5f9;
+      --tips-text: #334155;
+      --progress-card-bg: #eff6ff;
+      --progress-card-border: #bfdbfe;
+      --progress-track-bg: #dbeafe;
+      --scam-badge-bg: #e0f2fe;
+      --scam-badge-text: #0369a1;
+      --quiz-selected-bg: #eff6ff;
+      --shadow-color: rgba(0, 0, 0, 0.05);
+
+      /* Password Strength Meter Colors */
+      --strength-weak: #ef4444;      /* Red */
+      --strength-fair: #f59e0b;      /* Orange */
+      --strength-good: #3b82f6;      /* Blue */
+      --strength-strong: #10b981;    /* Green */
+    }
+
+    [data-theme="dark"] {
+      --primary-color: #3b82f6;      /* Accessible Bright Blue for Dark Mode */
+      --primary-hover: #60a5fa;
+      --secondary-color: #14b8a6;    /* Vibrant Teal */
+      --bg-color: #0b1120;           /* Deep Cyber Dark Background */
+      --card-bg: #1e293b;            /* Dark Slate Card */
+      --navbar-bg: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --heading-color: #f8fafc;
+      --border-color: #334155;
+      --surface-subtle: #0f172a;
+      --surface-hover: #334155;
+      --input-bg: #0f172a;
+      --entropy-bg: #334155;
+      --tips-text: #cbd5e1;
+      --progress-card-bg: rgba(30, 58, 138, 0.25);
+      --progress-card-border: #1e40af;
+      --progress-track-bg: #0f172a;
+      --scam-badge-bg: rgba(14, 165, 233, 0.2);
+      --scam-badge-text: #38bdf8;
+      --quiz-selected-bg: rgba(59, 130, 246, 0.2);
+      --shadow-color: rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
